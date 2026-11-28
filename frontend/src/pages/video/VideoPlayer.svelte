@@ -30,6 +30,8 @@
     let subsActiveSid = 0;
     const subsTracks: TrackInfo[] = [{ id: 1, type: 'sub', lang: 'en', title: 'Subtitles' }];
 
+    let seekThumbsObjUrl: string | null = null;
+
     // Cleanup refs for event listeners
     let seekThumbsVisibilityHandler: (() => void) | undefined;
     let videoEl: HTMLVideoElement | null = null;
@@ -103,9 +105,8 @@
         } catch { /* no subtitles */ }
     }
 
-    // Ensures the seek spritesheet is generated server-side, then fetches both
-    // the VTT and the JPEG and passes them to PassionPlayer as a data URL.
-    // PassionPlayer's setSeekThumbs requires an inline data URL, not a path.
+    // Ensures the seek spritesheet is generated server-side, then fetches the VTT and JPEG
+    // and passes them to PassionPlayer. Uses an object URL to avoid base64 encoding overhead.
     async function loadSeekThumbs(p: PassionPlayer) {
         p.setSeekThumbsLoading(true);
         try {
@@ -117,14 +118,8 @@
                 fetch(`/media/preview/${hash}/seekthumbs.jpg${settings.devParam}`).then(r => r.ok ? r.blob() : Promise.reject()),
             ]);
 
-            const dataUrl = await new Promise<string>((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result as string);
-                reader.onerror = reject;
-                reader.readAsDataURL(imgBlob);
-            });
-
-            p.setSeekThumbs(vttText, dataUrl);
+            seekThumbsObjUrl = URL.createObjectURL(imgBlob);
+            p.setSeekThumbs(vttText, seekThumbsObjUrl);
         } catch { p.setSeekThumbsLoading(false); }
     }
 
@@ -270,6 +265,7 @@
             seekThumbsVisibilityHandler = undefined;
         }
         if (subsVttUrl) { URL.revokeObjectURL(subsVttUrl); subsVttUrl = null; }
+        if (seekThumbsObjUrl) { URL.revokeObjectURL(seekThumbsObjUrl); seekThumbsObjUrl = null; }
         player?.destroy();
         player = null;
     });

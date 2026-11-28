@@ -307,6 +307,11 @@ export class PassionPlayer {
         this.seekThumbsContainer = null;
         this.seekThumbsSprites = null;
         this.seekThumbsSpritesheetSize = null;
+        // cached DOM refs + derived values so _updateSeekThumbnail is layout-read-free
+        this._seekThumbHolder = null;
+        this._seekThumbTimeEl = null;
+        this._seekThumbContWidth = 0;
+        this._seekThumbScaleFactor = 0;
 
         this._clickToTogglePlayback = true;
         this._resumeKey = resumeKey;
@@ -1354,9 +1359,16 @@ export class PassionPlayer {
         if (!cont) return;
         const newH = Math.round(200 * this._thumbSizeMultiplier);
         cont.style.height = newH + 'px';
-        if (this.seekThumbsSprites) {
+        if (this.seekThumbsSprites && this.seekThumbsSpritesheetSize) {
             const holder = cont.querySelector('.seek-thumbnail');
-            if (holder) holder.style.width = (this.seekThumbsSprites[0].w / this.seekThumbsSprites[0].h * newH) + 'px';
+            const thumbW = Math.round(this.seekThumbsSprites[0].w / this.seekThumbsSprites[0].h * newH);
+            if (holder) holder.style.width = thumbW + 'px';
+            const scaleFactor = newH / this.seekThumbsSprites[0].h;
+            const bgSize = `${this.seekThumbsSpritesheetSize.w * scaleFactor}px ${this.seekThumbsSpritesheetSize.h * scaleFactor}px`;
+            if (holder) holder.style.backgroundSize = bgSize;
+            // keep cache in sync
+            this._seekThumbContWidth = thumbW + 2;
+            this._seekThumbScaleFactor = scaleFactor;
         }
     }
 
@@ -1416,21 +1428,16 @@ export class PassionPlayer {
         }
         const cont = this.seekThumbsContainer;
         cont.style.display = '';
-        const cont_wid = parseInt(getComputedStyle(cont).width);
-        let x_translate = mouse_x - cont_wid / 2;
+        const cont_wid = this._seekThumbContWidth;
         const padding = 8;
-        x_translate = Math.max(x_translate, padding);
-        x_translate = Math.min(x_translate, document.documentElement.clientWidth - cont_wid - padding);
+        let x_translate = Math.max(padding, Math.min(mouse_x - cont_wid / 2, document.documentElement.clientWidth - cont_wid - padding));
         cont.style.left = x_translate + 'px';
-        const holder = cont.querySelector('.seek-thumbnail');
-        const scaleFactor = parseInt(getComputedStyle(holder).height) / this.seekThumbsSprites[0].h;
-        holder.style.backgroundSize = `${this.seekThumbsSpritesheetSize.w * scaleFactor}px ${this.seekThumbsSpritesheetSize.h * scaleFactor}px`;
+        const scaleFactor = this._seekThumbScaleFactor;
         const thumbIndex = Math.floor((video_perc / 100) * this.seekThumbsSprites.length);
         const sprite = this.seekThumbsSprites[Math.min(thumbIndex, this.seekThumbsSprites.length - 1)];
-        holder.style.backgroundPosition = `-${sprite.x * scaleFactor}px -${sprite.y * scaleFactor}px`;
+        this._seekThumbHolder.style.backgroundPosition = `-${sprite.x * scaleFactor}px -${sprite.y * scaleFactor}px`;
         const duration = this.video ? this.video.duration : this._duration;
-        const timeEl = this.$('#seek-thumbs-container .time');
-        if (timeEl) timeEl.textContent = this._formatTime((duration * video_perc) / 100);
+        if (this._seekThumbTimeEl) this._seekThumbTimeEl.textContent = this._formatTime((duration * video_perc) / 100);
     }
 
     _hideSeekThumbnail() {
@@ -1472,12 +1479,16 @@ export class PassionPlayer {
         }
     }
 
-    setSeekThumbs(vttContent, spritesheetDataURL) {
+    setSeekThumbs(vttContent, spritesheetUrl) {
         const sprites = this._parseVTT(vttContent);
         if (!sprites.length) return;
         this.seekThumbsSprites = null;
         this.seekThumbsContainer = null;
         this.seekThumbsSpritesheetSize = null;
+        this._seekThumbHolder = null;
+        this._seekThumbTimeEl = null;
+        this._seekThumbContWidth = 0;
+        this._seekThumbScaleFactor = 0;
         const img = new Image();
         img.onload = () => {
             const cont = this.shadow?.querySelector('#seek-thumbs-container');
@@ -1486,16 +1497,26 @@ export class PassionPlayer {
             if (overlay) overlay.style.display = 'none';
             const holder = cont.querySelector('.seek-thumbnail');
             this.seekThumbsSpritesheetSize = { w: img.naturalWidth, h: img.naturalHeight };
-            holder.style.backgroundImage = `url("${spritesheetDataURL}")`;
+            const thumbH = Math.round(200 * this._thumbSizeMultiplier);
+            const thumbW = Math.round(sprites[0].w / sprites[0].h * thumbH);
+            const scaleFactor = thumbH / sprites[0].h;
+            const bgSize = `${this.seekThumbsSpritesheetSize.w * scaleFactor}px ${this.seekThumbsSpritesheetSize.h * scaleFactor}px`;
+            holder.style.backgroundImage = `url("${spritesheetUrl}")`;
             holder.style.backgroundRepeat = 'no-repeat';
-            holder.style.width = (sprites[0].w / sprites[0].h * (holder.clientHeight || 200)) + 'px';
+            holder.style.backgroundSize = bgSize;
+            holder.style.width = thumbW + 'px';
             cont.style.visibility = 'visible';
             cont.style.display = 'none';
+            // cache for layout-read-free updates on every mousemove
+            this._seekThumbHolder = holder;
+            this._seekThumbTimeEl = cont.querySelector('.time');
+            this._seekThumbContWidth = thumbW + 2; // +2 for 1px border each side
+            this._seekThumbScaleFactor = scaleFactor;
             this.seekThumbsSprites = sprites;
             this.seekThumbsContainer = cont;
             this._seekThumbsLoading = false;
         };
-        img.src = spritesheetDataURL;
+        img.src = spritesheetUrl;
     }
 
     _parseVTT(vttText) {

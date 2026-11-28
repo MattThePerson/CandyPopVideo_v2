@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
+const DEV_PORT = 7125;
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -11,6 +13,11 @@ export default defineConfig({
     svelte(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // Don't apply the navigation fallback to curated-site iframe paths —
+        // those should hit Go's static handler and return the real HTML files.
+        navigateFallbackDenylist: [/^\/curated-sites\//],
+      },
       manifest: {
         name: 'CandyPop Video',
         short_name: 'cpop vids',
@@ -34,10 +41,10 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api':            'http://localhost:8124',
-      '/media':          'http://localhost:8124',
-      '/static':         'http://localhost:8124',
-      '/curated-sites':  'http://localhost:8124',
+      '/api':            `http://localhost:${DEV_PORT}`,
+      '/media':          `http://localhost:${DEV_PORT}`,
+      '/static':         `http://localhost:${DEV_PORT}`,
+      '/curated-sites':  `http://localhost:${DEV_PORT}`,
     },
   },
 })

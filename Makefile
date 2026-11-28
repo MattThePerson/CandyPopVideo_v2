@@ -9,7 +9,7 @@ else
 endif
 
 GO_BACKEND := go_backend
-DEV_PORT := 8124
+DEV_PORT := 7125
 LD_FLAGS := -s -w
 EXE_NAME := CandyPopVideo
 EXE_PATH := bin/$(EXE_NAME)$(EXE_SUFFIX)
