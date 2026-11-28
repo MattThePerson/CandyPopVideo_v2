@@ -254,11 +254,13 @@ export class PassionPlayer {
         thumbnailSize = 1.0,
         resumeKey = null,
         fps = null,
+        externalUrl = null,
     }) {
         this.player_id = player_id;
         this.src = src;
         this.poster = poster;
         this.title = title;
+        this.externalUrl = externalUrl;
         this.subtitles_srt_src = subtitles_srt_src;
         this.autoplay = autoplay;
         this.mute = mute;
@@ -687,6 +689,7 @@ export class PassionPlayer {
         const progressTrack = this.$('.progress-bar-wrapper');
         const viewedLayer = this.$('.pp-viewed-segments-layer');
         const settings = this.$('.pp-settings-control');
+        const extBtn = this.$('.pp-ext-btn');
         const player = this.$('.PassionPlayer');
         const filename = this.$('.pp-filename');
         const bottomBar = this.$('.pp-bottom-bar');
@@ -694,6 +697,7 @@ export class PassionPlayer {
         if (progressTrack) { progressTrack.style.transitionDuration = '0ms'; progressTrack.style.opacity = '1'; }
         if (viewedLayer) { viewedLayer.style.transitionDuration = '0ms'; viewedLayer.style.opacity = '1'; }
         if (settings) { settings.style.transitionDuration = '0ms'; settings.style.opacity = '1'; }
+        if (extBtn) { extBtn.style.transitionDuration = '0ms'; extBtn.style.opacity = '1'; }
         if (filename) { filename.style.transitionDuration = '0ms'; filename.style.opacity = '1'; }
         if (bottomBar) { bottomBar.style.transitionDuration = '0ms'; bottomBar.style.opacity = '0'; }
         if (player) player.style.cursor = '';
@@ -709,6 +713,7 @@ export class PassionPlayer {
         const progressTrack = this.$('.progress-bar-wrapper');
         const viewedLayer = this.$('.pp-viewed-segments-layer');
         const settings = this.$('.pp-settings-control');
+        const extBtn = this.$('.pp-ext-btn');
         const player = this.$('.PassionPlayer');
         const filename = this.$('.pp-filename');
         const bottomBar = this.$('.pp-bottom-bar');
@@ -716,6 +721,7 @@ export class PassionPlayer {
         if (progressTrack) { progressTrack.style.transitionDuration = '500ms'; progressTrack.style.opacity = '0'; }
         if (viewedLayer) { viewedLayer.style.transitionDuration = '500ms'; viewedLayer.style.opacity = '0'; }
         if (settings) { settings.style.transitionDuration = '500ms'; settings.style.opacity = '0'; }
+        if (extBtn) { extBtn.style.transitionDuration = '500ms'; extBtn.style.opacity = '0'; }
         if (filename) { filename.style.transitionDuration = '500ms'; filename.style.opacity = '0'; }
         if (bottomBar) { bottomBar.style.transitionDuration = '500ms'; bottomBar.style.opacity = '0.75'; }
         if (player) player.style.cursor = 'none';
@@ -742,6 +748,8 @@ export class PassionPlayer {
             <div class="pp-subtitle-overlay">
                 <div class="pp-subtitle-text" style="display:none"></div>
             </div>
+
+            ${this.externalUrl ? `<a class="pp-ext-btn" href="${this.externalUrl}" target="_blank" title="Open video page">↗</a>` : ''}
 
             <div class="pp-settings-control">
                 <button class="pp-settings-btn" title="Settings">⚙</button>
@@ -2400,6 +2408,28 @@ video {
 }
 .pp-settings-btn:hover { background: #000d; }
 .pp-settings-btn:focus { outline: none; }
+
+.pp-ext-btn {
+    position: absolute;
+    top: 8px;
+    right: 52px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    background: #000b;
+    border: 1px solid #fff5;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 500ms ease, background 150ms;
+}
+.pp-ext-btn:hover { background: #000d; }
 
 .pp-settings-menu {
     position: absolute;

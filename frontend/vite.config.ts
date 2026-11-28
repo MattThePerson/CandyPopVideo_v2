@@ -43,6 +43,7 @@ export default defineConfig({
     proxy: {
       '/api':            `http://localhost:${DEV_PORT}`,
       '/media':          `http://localhost:${DEV_PORT}`,
+      '/embed':          `http://localhost:${DEV_PORT}`,
       '/static':         `http://localhost:${DEV_PORT}`,
       '/curated-sites':  `http://localhost:${DEV_PORT}`,
     },

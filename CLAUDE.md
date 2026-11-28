@@ -2,6 +2,10 @@
 
 ## Responsibilities
 
+### Never build
+
+Do not run build commands (`go build`, `npm run build`, `make build`, etc.). Linting is fine. The user will build themselves.
+
 ### Formatting
 
 For all fucking files use 4 fucking spaces for tabsize.

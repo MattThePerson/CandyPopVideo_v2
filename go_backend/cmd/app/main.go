@@ -98,6 +98,7 @@ func main() {
     routes.IncludeConfigRoutes(   e.Group("/api"),           store)
     routes.IncludeStateRoutes(       e.Group("/api"),           stateStore)
     routes.IncludeCuratedSitesRoutes(e.Group("/api"),           "curated_sites")
+    routes.IncludeEmbedRoutes(        e.Group("/embed"),          cfg.DBPath)
 
     e.GET("/hello-there", func(c echo.Context) error {
         return c.String(200, "General Kenobi!")
