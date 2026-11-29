@@ -1,15 +1,19 @@
 <script lang="ts">
-    import './app.css'
-    import { onMount } from 'svelte';
-    import { routerState, initRouter, matchRoute } from './lib/router/router.svelte';
-    import Header from './lib/components/Header.svelte';
-    import Footer from './lib/components/Footer.svelte';
-    import FileDragOverlay from './lib/components/FileDragOverlay.svelte';
-    import { settings } from './lib/stores/settings.svelte';
+  import "./app.css";
+  import { onMount } from "svelte";
+  import {
+    routerState,
+    initRouter,
+    matchRoute,
+  } from "./lib/router/router.svelte";
+  import Header from "./lib/components/Header.svelte";
+  import Footer from "./lib/components/Footer.svelte";
+  import FileDragOverlay from "./lib/components/FileDragOverlay.svelte";
+  import { settings } from "./lib/stores/settings.svelte";
 
-    onMount(() => initRouter());
+  onMount(() => initRouter());
 
-    let match = $derived(matchRoute(routerState.path));
+  let match = $derived(matchRoute(routerState.path));
 </script>
 
 <!--
@@ -20,19 +24,19 @@
 
 <Header />
 
-<main class="flex flex-col items-center min-h-[40rem]">
-    {#if match}
-        {#key routerState.path}
-            {@const PageComponent = match.route.component}
-            <PageComponent {...match.params} />
-        {/key}
-    {:else}
-        <p class="p-8">Page not found.</p>
-    {/if}
+<main class="flex min-h-[40rem] flex-col items-center">
+  {#if match}
+    {#key routerState.path}
+      {@const PageComponent = match.route.component}
+      <PageComponent {...match.params} />
+    {/key}
+  {:else}
+    <p class="p-8">Page not found.</p>
+  {/if}
 </main>
 
 {#if !settings.focusMode}
-    <Footer />
+  <Footer />
 {/if}
 
 <FileDragOverlay />

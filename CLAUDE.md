@@ -8,7 +8,7 @@ Do not run build commands (`go build`, `npm run build`, `make build`, etc.). Lin
 
 ### Formatting
 
-For all fucking files use 4 fucking spaces for tabsize.
+Use 4 spaces for Go and Python files. Use 2 spaces for all frontend files (Prettier enforced).
 
 Svelte-specific formatting rules live in `frontend/CLAUDE.md`.
 

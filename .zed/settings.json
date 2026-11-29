@@ -1,0 +1,20 @@
+{
+  "languages": {
+    "TypeScript": {
+      "format_on_save": "on",
+      "formatter": "prettier"
+    },
+    "JavaScript": {
+      "format_on_save": "on",
+      "formatter": "prettier"
+    },
+    "Svelte": {
+      "format_on_save": "on",
+      "formatter": "prettier"
+    },
+    "CSS": {
+      "format_on_save": "on",
+      "formatter": "prettier"
+    }
+  }
+}
