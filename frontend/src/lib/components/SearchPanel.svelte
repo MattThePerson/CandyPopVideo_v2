@@ -70,6 +70,7 @@
     }
 
     function apply() {
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity
         const p = new URLSearchParams();
         if (searchString)   p.set('q',          searchString);
         if (actor)          p.set('actor',       actor);
@@ -138,7 +139,7 @@
 
     // Re-hydrate inputs on any URL change (handles navigate() pushState and browser popstate)
     $effect(() => {
-        routerState.search;
+        void routerState.search;
         hydrateFromUrl();
     });
 
@@ -206,10 +207,9 @@
                     {currentSortLabel} <span class="sort-caret">▾</span>
                 </button>
                 {#if sortDropOpen}
-                    <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-                    <div class="sort-backdrop" onclick={() => sortDropOpen = false}></div>
+                    <button class="sort-backdrop" onclick={() => sortDropOpen = false} aria-label="Close sort dropdown"></button>
                     <div class="sort-dropdown">
-                        {#each SORT_OPTIONS as opt, i}
+                        {#each SORT_OPTIONS as opt, i (opt.field)}
                             {#if i > 0 && opt.group !== SORT_OPTIONS[i - 1].group}
                                 {#if GROUP_HEADERS[opt.group]}
                                     <div class="sort-group-header" style="color: {GROUP_HEADERS[opt.group]!.color}">
@@ -241,7 +241,7 @@
             </div>
             <span class="sort-label">per page</span>
             <select class="sort-select" bind:value={settings.resultsPerPage} onchange={apply}>
-                {#each PER_PAGE_OPTIONS as n}
+                {#each PER_PAGE_OPTIONS as n (n)}
                     <option value={n}>{n}</option>
                 {/each}
             </select>
@@ -444,9 +444,11 @@
     }
 
     .sort-backdrop {
+        all: unset;
         position: fixed;
         inset: 0;
         z-index: 99;
+        cursor: default;
     }
 
     .sort-dropdown {

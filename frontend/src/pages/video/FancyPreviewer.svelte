@@ -11,7 +11,7 @@
         interact: VideoInteractions;
     } = $props();
 
-    const posterUrl = `/media/get/poster/${hash}`;
+    const posterUrl = $derived(`/media/get/poster/${hash}`);
 
     // --- Media state ---
     let previewUrls   = $state<string[]>([]);
@@ -49,6 +49,7 @@
 
     // --- Pip drag ---
     let isDragging = false;
+    // svelte-ignore non_reactive_update
     let ribbonEl:   HTMLDivElement | undefined;
 
     // --- Derived ---
@@ -106,7 +107,10 @@
         else videoEl.pause();
     });
 
-    function pauseTeaser()   { if (!videoEl) return; teaserPaused ? videoEl.play().catch(() => {}) : videoEl.pause(); }
+    function pauseTeaser() {
+        if (!videoEl) return;
+        if (teaserPaused) { videoEl.play().catch(() => {}); } else { videoEl.pause(); }
+    }
     function restartTeaser() { if (!videoEl) return; videoEl.currentTime = 0; videoEl.play().catch(() => {}); }
 
     async function generateThumbs() {
@@ -327,7 +331,7 @@
 
         {#if video.actors?.length}
             <p class="fp-actors">
-                {#each video.actors as actor, i}
+                {#each video.actors as actor, i (actor)}
                     {#if i > 0}<span class="fp-actor-sep">◆</span>{/if}
                     <a class="fp-actor" href={searchHref('actor', actor)} title="Actor">{actor}</a>
                 {/each}
@@ -336,7 +340,7 @@
 
         {#if stats.length}
             <div class="fp-stats">
-                {#each stats as stat, i}
+                {#each stats as stat, i (stat.label)}
                     {#if i > 0}<span class="fp-sep">◆</span>{/if}
                     <span class="fp-stat" title={stat.label}>{stat.value}</span>
                 {/each}
@@ -345,7 +349,7 @@
 
         {#if video.tags?.length}
             <div class="fp-tags">
-                {#each visibleTags as tag}
+                {#each visibleTags as tag (tag)}
                     <a class="fp-tag" href={searchHref('tags', tag)} title="Tag">{tag}</a>
                 {/each}
                 {#if hiddenCount > 0 && !tagsExpanded}
@@ -469,7 +473,7 @@
                         onpointerup={onRibbonPointerUp}
                         onpointercancel={onRibbonPointerUp}
                     >
-                        {#each previewUrls as _, i}
+                        {#each previewUrls as _, i (i)}
                             <div
                                 class="fp-pip"
                                 class:is-active={i === currentIdx}

@@ -38,6 +38,7 @@
 
     const alphGroups = $derived.by((): { letter: string; items: ItemInfo[] }[] => {
         if (sortMode !== 'alphabetic') return [];
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity
         const groups = new Map<string, ItemInfo[]>();
         for (const item of sortedItems) {
             const letter = item.name[0]?.toUpperCase() ?? '#';
@@ -118,7 +119,7 @@
         <!-- Sticky header: tabs + sort + letter nav -->
         <div class="section-header">
             <div class="btn-group">
-                {#each (['actors', 'studios', 'collections', 'tags'] as CatalogueTab[]) as tab}
+                {#each (['actors', 'studios', 'collections', 'tags'] as CatalogueTab[]) as tab (tab)}
                     <button class="tab-btn" class:active={activeTab === tab} onclick={() => setTab(tab)}>
                         {tab}
                     </button>
@@ -126,7 +127,7 @@
             </div>
             <div class="sort-row">
                 <div class="btn-group">
-                    {#each ([['alphabetic','alphabetic'],['count','by count'],['newest-video','newest']] as [SortMode,string][]) as [mode, label]}
+                    {#each ([['alphabetic','alphabetic'],['count','by count'],['newest-video','newest']] as [SortMode,string][]) as [mode, label] (mode)}
                         <button class="sort-btn" class:active={sortMode === mode} onclick={() => setSortMode(mode)}>
                             {label}
                         </button>
@@ -136,7 +137,7 @@
             </div>
             {#if sortMode === 'alphabetic' && presentLetters.length > 0}
                 <div class="letter-nav">
-                    {#each presentLetters as letter}
+                    {#each presentLetters as letter (letter)}
                         <button class="letter-btn" onclick={() => scrollToLetter(letter)}>{letter}</button>
                     {/each}
                 </div>

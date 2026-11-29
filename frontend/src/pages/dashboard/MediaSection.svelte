@@ -78,7 +78,7 @@
 
     <!-- Type selector -->
     <div class="type-row">
-        {#each mediaTypes as t}
+        {#each mediaTypes as t (t.value)}
             <label class="type-opt">
                 <input type="radio" name="media-type" value={t.value} bind:group={mediaType} {disabled} />
                 {t.label}{#if t.python}<span class="py-badge">Python</span>{/if}
@@ -90,7 +90,7 @@
     <div class="filter-grid">
         <select class="select-input" bind:value={collection} {disabled}>
             <option value="">All collections</option>
-            {#each stats?.collections ?? [] as c}
+            {#each stats?.collections ?? [] as c (c.name)}
                 <option value={c.name}>{c.name} ({fmt(c.count)})</option>
             {/each}
         </select>
@@ -116,7 +116,7 @@
         </div>
 
         {#if mediaStatus}
-            {#each coverageRows as row}
+            {#each coverageRows as row (row.key)}
                 {@const s = mediaStatus[row.key]}
                 <div class="bar-row">
                     <span class="bar-label">

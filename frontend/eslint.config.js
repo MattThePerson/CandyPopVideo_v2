@@ -21,5 +21,14 @@ export default defineConfig(
       },
     },
   },
-  { ignores: ['dist/', 'node_modules/'] }
+  { ignores: ['dist/', 'dev-dist/', 'public/', 'node_modules/', 'src/lib/player/PassionPlayer.js'] },
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', {
+        varsIgnorePattern: '^_',
+        argsIgnorePattern: '^_',
+        caughtErrorsIgnorePattern: '^_',
+      }],
+    },
+  },
 );

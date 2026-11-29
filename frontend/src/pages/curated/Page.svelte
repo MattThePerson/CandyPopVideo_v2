@@ -2,6 +2,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { routerState, navigate } from '$lib/router/router.svelte';
+    import { SvelteURLSearchParams } from 'svelte/reactivity';
     import { settings } from '$lib/stores/settings.svelte';
     import VideoCard from '$lib/components/VideoCard.svelte';
     import Spinner from '$lib/components/Spinner.svelte';
@@ -103,7 +104,7 @@
     });
 
     function goToPage(n: number) {
-        const p = new URLSearchParams(routerState.search);
+        const p = new SvelteURLSearchParams(routerState.search);
         if (n <= 1) { p.delete('page'); } else { p.set('page', String(n)); }
         navigate('/curated?' + p.toString());
     }

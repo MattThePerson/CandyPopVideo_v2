@@ -7,13 +7,17 @@
         interact: VideoInteractions;
     } = $props();
 
+    // svelte-ignore state_referenced_locally
     let isFav      = $state(interact.is_favourite);
+    // svelte-ignore state_referenced_locally
     let likes      = $state(interact.likes);
+    // svelte-ignore state_referenced_locally
     let rating     = $state(interact.rating ?? '');
     let favBusy    = $state(false);
     let ratingOpen = $state(false);
     let ratingBusy = $state(false);
 
+    // svelte-ignore state_referenced_locally
     let favDate      = $state(interact.favourited_date ?? '');
     let popupOpen    = $state(false);
     let popupVal     = $state('');
@@ -220,7 +224,7 @@
         ><span class="rate-label">{rating || '★'}</span></button>
         {#if ratingOpen}
             <div class="rating-picker">
-                {#each GRADES as grade}
+                {#each GRADES as grade (grade)}
                     <button
                         class="grade-btn"
                         class:current={rating === grade}

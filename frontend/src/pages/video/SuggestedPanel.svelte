@@ -23,11 +23,14 @@
 
     let wrapEl:    HTMLDivElement    | undefined;
     let sidebarEl: HTMLDivElement    | undefined;
-    let popupEl:   HTMLDivElement    | undefined;
+    let popupEl   = $state<HTMLDivElement | undefined>(undefined);
     let gearBtnEl: HTMLButtonElement | undefined;
 
     let sidebarMaxHeight    = $state('0px');
-    let sidebarBottomOffset = $state('3rem');
+    const sidebarBottomOffset = $derived.by(() => {
+        if (!settingsOpen || !popupEl) return '3rem';
+        return `calc(3rem + ${popupEl.getBoundingClientRect().height + 6}px)`;
+    });
 
     async function loadNext() {
         loadedCount++;
@@ -100,12 +103,7 @@
 
     function toggleSettings() { settingsOpen = !settingsOpen; }
 
-    // Push the overlay up by the popup height when settings are open.
-    $effect(() => {
-        sidebarBottomOffset = settingsOpen && popupEl
-            ? `calc(3rem + ${popupEl.getBoundingClientRect().height + 6}px)`
-            : '3rem';
-    });
+
 </script>
 
 <!--
@@ -162,20 +160,20 @@
             {#if settingsOpen}
                 <div class="sp-popup" bind:this={popupEl}>
                     <div class="sp-popup-row">
-                        <label class="sp-lbl">Ignore last</label>
-                        <input class="sp-inp" class:sp-err={ignoreLastErr} bind:value={ignoreLast} onkeydown={onFieldKeydown} />
+                        <label class="sp-lbl" for="sp-ignore-last">Ignore last</label>
+                        <input id="sp-ignore-last" class="sp-inp" class:sp-err={ignoreLastErr} bind:value={ignoreLast} onkeydown={onFieldKeydown} />
                     </div>
                     <div class="sp-popup-row">
-                        <label class="sp-lbl">Popularity ×</label>
-                        <input class="sp-inp" class:sp-err={popMultErr}    bind:value={popMult}    onkeydown={onFieldKeydown} />
+                        <label class="sp-lbl" for="sp-pop-mult">Popularity ×</label>
+                        <input id="sp-pop-mult" class="sp-inp" class:sp-err={popMultErr}    bind:value={popMult}    onkeydown={onFieldKeydown} />
                     </div>
                     <div class="sp-popup-row">
-                        <label class="sp-lbl">Platform ×</label>
-                        <input class="sp-inp" class:sp-err={platMultErr}   bind:value={platMult}   onkeydown={onFieldKeydown} />
+                        <label class="sp-lbl" for="sp-plat-mult">Platform ×</label>
+                        <input id="sp-plat-mult" class="sp-inp" class:sp-err={platMultErr}   bind:value={platMult}   onkeydown={onFieldKeydown} />
                     </div>
                     <div class="sp-popup-row">
-                        <label class="sp-lbl">Pool size</label>
-                        <input class="sp-inp" class:sp-err={poolSizeErr}   bind:value={poolSize}   onkeydown={onFieldKeydown} />
+                        <label class="sp-lbl" for="sp-pool-size">Pool size</label>
+                        <input id="sp-pool-size" class="sp-inp" class:sp-err={poolSizeErr}   bind:value={poolSize}   onkeydown={onFieldKeydown} />
                     </div>
                     <button class="sp-restore" onclick={restoreDefaults}>Restore defaults</button>
                 </div>

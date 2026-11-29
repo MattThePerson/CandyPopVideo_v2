@@ -6,8 +6,7 @@
 
 My personal local video viewer App! Browse local collection of videos using a *YouTube-like* web UI, search videos with powerful search panel, get recommended videos under the video you're watching. 
 
-Built with **Go** + **Python** + **JS** ❤️
-
+Built with **Go** + **Svelte** (and a little **Python**) ❤️
 
 ## System Dependencies
 
@@ -16,7 +15,6 @@ Built with **Go** + **Python** + **JS** ❤️
 - ffmpeg
 - **Linux:** libgl1
 - *(Optional)* Docker Desktop
-
 
 ## Install & Run
 
@@ -61,7 +59,6 @@ docker run `
 -v "${PWD}/config.yaml:/app/config.yaml" `
 -p 8013:8013 cpop-vids
 ```
-
 
 ## Configuration
 

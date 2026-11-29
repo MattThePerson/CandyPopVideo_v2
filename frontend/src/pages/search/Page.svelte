@@ -1,6 +1,7 @@
 <!-- pages/search/Page.svelte -->
 <script lang="ts">
     import { routerState, navigate } from '$lib/router/router.svelte';
+    import { SvelteURLSearchParams } from 'svelte/reactivity';
     import { settings } from '$lib/stores/settings.svelte';
     import SearchPanel from '$lib/components/SearchPanel.svelte';
     import VideoCard from '$lib/components/VideoCard.svelte';
@@ -51,7 +52,7 @@
     }
 
     function goToPage(n: number) {
-        const p = new URLSearchParams(routerState.search);
+        const p = new SvelteURLSearchParams(routerState.search);
         if (n <= 1) { p.delete('page'); } else { p.set('page', String(n)); }
         const qs = p.toString();
         navigate('/search' + (qs ? '?' + qs : ''));

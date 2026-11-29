@@ -12,7 +12,7 @@
         interact: VideoInteractions;
     } = $props();
 
-    const displayTitle = (video.title || video.scene_title || video.filename).replaceAll(';', ':');
+    const displayTitle = $derived((video.title || video.scene_title || video.filename).replaceAll(';', ':'));
 
     // ── Helpers ────────────────────────────────────────────────
 
@@ -96,7 +96,7 @@
             <!-- Actors -->
             {#if video.actors?.length}
                 <div class="actors-container">
-                    {#each video.actors as actor}
+                    {#each video.actors as actor (actor)}
                         <ActorCard name={actor} dateReleased={video.date_released} />
                     {/each}
                 </div>
@@ -126,7 +126,7 @@
         <!-- Tags -->
         {#if video.tags?.length}
             <div class="tags-bar">
-                {#each visibleTags as tag}
+                {#each visibleTags as tag (tag)}
                     <a class="tag-chip" href={searchLink('tag', tag)}
                        onclick={(e) => navSearch(e, 'tag', tag)}
                        title="tag">{tag}</a>

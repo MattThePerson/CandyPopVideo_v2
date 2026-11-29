@@ -100,16 +100,16 @@
             <!-- Hour column headers (every 3h) -->
             <div class="header-row">
                 <div class="day-spacer"></div>
-                {#each { length: 24 } as _, h}
+                {#each { length: 24 } as _, h (h)}
                     <div class="hour-lbl">{h % 3 === 0 ? HOUR_LABELS[h] : ''}</div>
                 {/each}
             </div>
 
             <!-- Day rows -->
-            {#each { length: 7 } as _, dow}
+            {#each { length: 7 } as _, dow (dow)}
                 <div class="day-row">
                     <div class="day-lbl">{DAYS[dow]}</div>
-                    {#each { length: 24 } as _, hour}
+                    {#each { length: 24 } as _, hour (hour)}
                         {@const sec = grid[dow][hour]}
                         <div
                             class="cell"

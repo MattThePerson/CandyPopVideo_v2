@@ -45,7 +45,7 @@
             .map(x => x.name);
     })());
 
-    $effect(() => { filtered; highlightedIdx = 0; });
+    $effect(() => { void filtered; highlightedIdx = 0; });
 
     function commit(name: string) {
         if (!value.includes(name)) value = [...value, name];
@@ -86,8 +86,8 @@
         />
         {#if dropdownOpen && filtered.length > 0}
             <ul class="dropdown" role="listbox">
-                {#each filtered as item, i}
-                    <!-- svelte-ignore a11y_no_static_element_interactions a11y_mouse_events_have_key_events -->
+                {#each filtered as item, i (item)}
+                    <!-- svelte-ignore a11y_mouse_events_have_key_events -->
                     <li
                         class="dropdown-item"
                         class:hl={i === highlightedIdx}
@@ -102,7 +102,7 @@
     </div>
     {#if value.length > 0}
         <div class="chips">
-            {#each value as v}
+            {#each value as v (v)}
                 <span class="chip" class:exclude={variant === 'exclude'}>
                     {v}
                     <button class="chip-x" onclick={() => remove(v)} aria-label="Remove {v}">×</button>

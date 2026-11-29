@@ -23,6 +23,7 @@
 -->
 
 <div class="backdrop" onclick={onCancel} role="presentation">
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div class="modal" role="dialog" tabindex="-1" onclick={(e) => e.stopPropagation()}>
         <p class="message">{message}</p>
         <div class="actions">

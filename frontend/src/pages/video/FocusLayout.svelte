@@ -3,7 +3,7 @@
     import SuggestedPanel from './SuggestedPanel.svelte';
 
     /* Props */
-    let { hash, video, interact, suggested = [], suggestedLoading = false, onRefetch }: {
+    let { hash: _hash, video: _video, interact: _interact, suggested = [], suggestedLoading = false, onRefetch }: {
         hash: string;
         video: VideoData;
         interact: VideoInteractions;

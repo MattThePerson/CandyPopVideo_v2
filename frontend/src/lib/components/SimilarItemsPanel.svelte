@@ -1,7 +1,7 @@
 <script lang="ts">
     import { navigate } from '$lib/router/router.svelte';
     import Spinner from '$lib/components/Spinner.svelte';
-    // @ts-ignore — no type declarations for this package
+    // @ts-expect-error — no type declarations for this package
     import { detect as detectGender } from 'gender-detection';
 
     /* Props */
@@ -153,7 +153,7 @@
         {:else if visibleItems.length === 0}
             <div class="status muted">no results</div>
         {:else}
-            {#each visibleItems as item}
+            {#each visibleItems as item (item.name)}
                 <a
                     class="item-chip"
                     href={chipHref(item.name)}
@@ -296,5 +296,5 @@
     /* hide browser spinner arrows */
     .min-videos-input::-webkit-outer-spin-button,
     .min-videos-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .min-videos-input[type=number] { -moz-appearance: textfield; }
+    .min-videos-input[type=number] { appearance: textfield; -moz-appearance: textfield; }
 </style>

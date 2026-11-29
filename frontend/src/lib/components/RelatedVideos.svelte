@@ -29,6 +29,7 @@
     // Property-access derived — avoids Object.keys() which may not track reliably in Svelte 5.
     const categoryKeys = $derived(ORDER.filter(k => categories[k] != null));
 
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const firstActivated = new Set<string>();
     const carouselRefs: Record<string, HTMLElement | null> = {};
 
@@ -172,6 +173,7 @@
         if (!cat || !el) return;
 
         const targetIdx = cat.videos.findIndex(v => v.hash === video.hash);
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity
         const toLoad = new Set<number>();
         for (let d = -2; d <= 2; d++) {
             const i = targetIdx + d;
@@ -247,7 +249,7 @@
 
     {#if visible}
     <div class="cat-nav">
-        {#each ORDER as key}
+        {#each ORDER as key (key)}
             {@const cat = categories[key]}
             <button
                 class="cat-btn"
@@ -261,14 +263,14 @@
     </div>
 
     <div class="carousels">
-        {#each categoryKeys as key}
+        {#each categoryKeys as key (key)}
             {@const cat = categories[key]!}
             <div
                 class="carousel"
                 class:active={activeKey === key}
                 bind:this={carouselRefs[key]}
             >
-                {#each cat.videos as v, i}
+                {#each cat.videos as v, i (v.hash)}
                     {#if loadedSets[key]?.has(i)}
                         <div class:carousel-target={v.hash === video.hash}>
                             <VideoCard video={v} size="small" />

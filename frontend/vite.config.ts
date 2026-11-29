@@ -16,7 +16,7 @@ export default defineConfig({
       workbox: {
         // Don't apply the navigation fallback to curated-site iframe paths —
         // those should hit Go's static handler and return the real HTML files.
-        navigateFallbackDenylist: [/^\/curated-sites\//],
+        navigateFallbackDenylist: [/^\/curated-sites\//, /^\/embed\//],
       },
       manifest: {
         name: 'CandyPop Video',
@@ -34,6 +34,9 @@ export default defineConfig({
       devOptions: { enabled: true },
     }),
   ], /* plugins */
+  build: {
+    chunkSizeWarningLimit: 2000,
+  },
   resolve: {
     alias: {
       '$lib': path.resolve('./src/lib'),

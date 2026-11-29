@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { SvelteSet } from 'svelte/reactivity';
 
     interface VideoEntry {
         hash:       string;
@@ -32,16 +33,18 @@
     let loading     = $state(false);
     let filterText  = $state('');
     let hideFine    = $state(true);
-    let markedFine  = $state(new Set<string>());
+    // eslint-disable-next-line svelte/no-unnecessary-state-wrap
+    let markedFine  = $state(new SvelteSet<string>());
     let shownCount  = $state(new Map<string, number>());  // key → items shown
     let favStatus   = $state(new Map<string, boolean>()); // hash → is_favourite
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const fetched   = new Set<string>();
 
     const groups    = $derived(data ? (Object.keys(LABELS) as (keyof ProblematicData)[]).filter(k => data![k].length > 0) : []);
     const hasIssues = $derived(groups.length > 0);
 
     // Reset per-group shown counts when filter or hide-fine toggle changes.
-    $effect(() => { filterText; hideFine; shownCount = new Map(); });
+    $effect(() => { void filterText; void hideFine; shownCount = new Map(); });
 
     async function refresh() {
         loading = true;
@@ -52,7 +55,7 @@
     onMount(async () => {
         const d = await fetch('/api/dashboard/marked-fine').then(r => r.json()).catch(() => ({ hashes: [] }));
         console.log('[marked-fine] loaded:', d?.hashes);
-        markedFine = new Set(d?.hashes ?? []);
+        markedFine = new SvelteSet(d?.hashes ?? []);
         await refresh();
     });
 
@@ -75,9 +78,7 @@
     // Optimistic — flips UI immediately, then persists; no revert on error (non-critical).
     async function toggleMarkFine(hash: string) {
         const adding = !markedFine.has(hash);
-        const s = new Set(markedFine);
-        if (adding) s.add(hash); else s.delete(hash);
-        markedFine = s;
+        if (adding) markedFine.add(hash); else markedFine.delete(hash);
         const action = adding ? 'add' : 'remove';
         await fetch(`/api/dashboard/marked-fine/${action}/${hash}`, { method: 'POST' }).catch(() => {});
     }
@@ -127,7 +128,7 @@
         </button>
     </div>
 
-    {#each groups as key}
+    {#each groups as key (key)}
         {@const all      = filteredEntries(data![key])}
         {@const count    = getShown(key)}
         {@const shown    = all.slice(0, count)}

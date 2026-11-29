@@ -37,6 +37,7 @@
     }
 
     function groupByDate(sessions: ViewingSession[]) {
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity
         const m = new Map<string, ViewingSession[]>();
         for (const s of sessions) {
             const key = s.start_dt.toLocaleDateString('en-US', {
@@ -78,6 +79,7 @@
             const rows: ViewingRow[] = await fetch('/api/interact/viewings?limit=500').then(r => r.json());
             const sessions = buildSessions(rows);
             const hashes = [...new Set(sessions.map(s => s.video_hash))];
+            // eslint-disable-next-line svelte/prefer-svelte-reactivity
             const videoMap = new Map<string, VideoData>();
             await Promise.all(hashes.map(async h => {
                 try { videoMap.set(h, await fetch(`/api/get/video-data/${h}`).then(r => r.json())); }

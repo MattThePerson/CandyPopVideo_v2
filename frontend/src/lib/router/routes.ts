@@ -10,7 +10,8 @@ import HistoryPage from '../../pages/history/Page.svelte';
 
 export interface RouteDef {
     pattern: string;
-    component: Component;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    component: Component<any>;
 }
 
 // Checked in order, first match wins -- keep more specific patterns

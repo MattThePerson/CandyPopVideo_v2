@@ -65,7 +65,7 @@
         return out;
     }, 4);
 
-    $effect(() => { filterRelated; filterStudio; filterCollection; filterActors; includeTags; excludeTags; pager.reset(); });
+    $effect(() => { void filterRelated; void filterStudio; void filterCollection; void filterActors; void includeTags; void excludeTags; pager.reset(); });
 
     function processTerms(raw: string): string[] {
         return raw.split(',').map(t => t.trim().toLowerCase()).filter(t => t.length > 0);
@@ -204,7 +204,7 @@
                         bind:value={includeInput}
                         onkeydown={handleIncludeKey}
                     />
-                    {#each includeTags as tag, i}
+                    {#each includeTags as tag, i (tag)}
                         <span class="term-chip include">
                             {tag}<button class="chip-remove" onclick={() => removeIncludeTag(i)}>×</button>
                         </span>
@@ -220,7 +220,7 @@
                         bind:value={excludeInput}
                         onkeydown={handleExcludeKey}
                     />
-                    {#each excludeTags as tag, i}
+                    {#each excludeTags as tag, i (tag)}
                         <span class="term-chip exclude">
                             {tag}<button class="chip-remove" onclick={() => removeExcludeTag(i)}>×</button>
                         </span>

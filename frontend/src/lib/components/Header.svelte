@@ -1,6 +1,6 @@
 <script lang="ts">
     import { tick } from 'svelte';
-    import { routerState, navigate } from '../router/router.svelte';
+    import { routerState } from '../router/router.svelte';
     import { settings } from '../stores/settings.svelte';
 
     let configMenuOpen = $state(false);

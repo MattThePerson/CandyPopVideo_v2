@@ -10,8 +10,11 @@
         onRename: (newStem: string) => Promise<{ ok: boolean; error?: string }>;
     } = $props();
 
+    // svelte-ignore state_referenced_locally
     const lastDot = filename.lastIndexOf('.');
+    // svelte-ignore state_referenced_locally
     const ext = lastDot > 0 ? filename.slice(lastDot) : '';
+    // svelte-ignore state_referenced_locally
     const initStem = lastDot > 0 ? filename.slice(0, lastDot) : filename;
 
     const ILLEGAL_RE = /[\\/:*?"<>|]/;
@@ -70,10 +73,12 @@
 -->
 
 <div class="backdrop" onclick={onClose} role="presentation">
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
         class="modal"
         onclick={(e) => e.stopPropagation()}
         role="dialog"
+        tabindex="-1"
         aria-modal="true"
         aria-label="Rename video"
     >

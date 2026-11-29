@@ -40,7 +40,7 @@
         onclick={() => onNavigate(page - 1)}
     >←</button>
 
-    {#each slots as slot}
+    {#each slots as slot, i (i)}
         {#if slot === '...'}
             <span class="ellipsis">…</span>
         {:else}

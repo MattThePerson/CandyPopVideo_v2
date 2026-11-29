@@ -127,7 +127,6 @@
         user-select: none;
     }
     .opt input[type="checkbox"] { accent-color: #01b8b8; cursor: pointer; }
-    .opt.warn { color: #c89040; }
 
     .path-input {
         background: #060a0a;

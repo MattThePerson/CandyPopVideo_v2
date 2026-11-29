@@ -56,6 +56,7 @@
     onMount(async () => {
         try {
             const rows: ViewingRow[] = await fetch('/api/interact/viewings?limit=500').then(r => r.json());
+            // eslint-disable-next-line svelte/prefer-svelte-reactivity
             const byHash = new Map<string, { viewings: ViewingRow[]; lastDt: Date; total: number }>();
             for (const v of rows) {
                 if (!byHash.has(v.video_hash)) {
@@ -68,6 +69,7 @@
                 if (dt > e.lastDt) e.lastDt = dt;
             }
             const top = [...byHash.entries()].slice(0, 30);
+            // eslint-disable-next-line svelte/prefer-svelte-reactivity
             const videoMap = new Map<string, VideoData>();
             await Promise.all(top.map(async ([h]) => {
                 try { videoMap.set(h, await fetch(`/api/get/video-data/${h}`).then(r => r.json())); }

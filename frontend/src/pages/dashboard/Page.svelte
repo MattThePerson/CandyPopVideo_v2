@@ -68,7 +68,7 @@
         if (!res?.ok) return;
         const cat = await res.json();
         overviewCounts = {
-            videos:      (cat.collection_info ?? []).reduce((s: number, c: any) => s + (c.video_count ?? 0), 0),
+            videos:      (cat.collection_info ?? []).reduce((s: number, c: { video_count?: number }) => s + (c.video_count ?? 0), 0),
             collections: cat.collection_info?.length  ?? 0,
             studios:     cat.studio_info?.length      ?? 0,
             actors:      cat.actor_info?.length       ?? 0,

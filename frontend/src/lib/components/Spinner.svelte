@@ -1,7 +1,7 @@
 <script lang="ts">
     /* Props */
     let { size = 52, bg = '#060A0A' }: { size?: number; bg?: string } = $props();
-    const inner = Math.round(size * (24 / 27));
+    const inner = $derived(Math.round(size * (24 / 27)));
 </script>
 
 <!--

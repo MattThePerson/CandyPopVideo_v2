@@ -14,6 +14,7 @@
 
     type Tab = 'description' | 'comments' | 'platform';
 
+    // svelte-ignore state_referenced_locally
     let activeTab = $state<Tab>(
         video.description                       ? 'description'
         : (interact.comments?.length ?? 0) > 0 ? 'comments'
@@ -71,7 +72,7 @@
                 <p class="description-text">{video.description}</p>
             {:else if activeTab === 'comments'}
                 <div class="comments-list">
-                    {#each interact.comments ?? [] as [text, dt]}
+                    {#each interact.comments ?? [] as [text, dt] (dt)}
                         <div class="comment-row">
                             <span class="comment-text">{text}</span>
                             <span class="comment-dt">{formatDate(dt)}</span>

@@ -455,7 +455,7 @@
             {/if}
             {#if actors.length > 0}
                 <div class="actors-row">
-                    {#each displayedActors as actor, i}
+                    {#each displayedActors as actor, i (actor)}
                         {#if i > 0}<span class="sep"></span>{/if}
                         <a href="/search?actor={encodeURIComponent(actor)}">{actor}</a>
                     {/each}
@@ -472,7 +472,7 @@
         <!-- TAGS -->
         {#if tags.length > 0}
             <div class="tags-bar">
-                {#each displayedTags as tag}
+                {#each displayedTags as tag (tag)}
                     <a href="/search?tags={encodeURIComponent(tag)}" class="tag" style={tagStyle(tag)}>
                         {tag}
                     </a>
