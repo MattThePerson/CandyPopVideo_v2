@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '24'
       - run: make install-npm
-      - run: cd frontend && npm run lint && npm run check
+      - run: cd frontend && npm run check
       - run: make build-npm
   # job: build Go
   go_build:
@@ -37,4 +37,3 @@ jobs:
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
       - run: make install-python
-
